@@ -1,0 +1,1811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEEKS - Academics</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <style>
+          :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #f39c12;
+            --accent-color: #e74c3c;
+            --dark-color: #2c3e50;
+            --light-color: #ecf0f1;
+            --success-color: #27ae60;
+            --warning-color: #f1c40f;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark-color);
+            overflow-x: hidden;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 0;
+            font-size: 0.85rem;
+        }
+
+        .social-links {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .follow-text {
+            margin-right: 10px;
+            font-weight: 500;
+        }
+
+        .social-links .social-icon {
+            color: white;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+
+        .social-links .social-icon:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+        }
+
+        .contact-item i {
+            color: var(--secondary-color);
+            font-size: 0.75rem;
+        }
+
+        .contact-divider {
+            width: 1px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Navigation */
+        .navbar {
+            background: white !important;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+            padding: 12px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            color: var(--secondary-color);
+            font-size: 2.2rem;
+        }
+
+        .logo-main {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            line-height: 1;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            color: var(--dark-color);
+            opacity: 0.8;
+            line-height: 1;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            color: var(--dark-color) !important;
+            margin: 0 5px;
+            padding: 8px 12px !important;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover,
+        .navbar-nav .nav-link.active {
+            color: var(--primary-color) !important;
+            background: rgba(44, 90, 160, 0.05);
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin-top: 5px;
+        }
+
+        .dropdown-item {
+            padding: 10px 20px;
+            transition: all 0.3s ease;
+        }
+
+        .dropdown-item:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .btn-apply {
+            background: var(--secondary-color);
+            color: white !important;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-left: 10px;
+        }
+
+        .btn-apply:hover {
+            background: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            height: 100vh;
+            background: linear-gradient(rgba(44, 90, 160, 0.8), rgba(44, 90, 160, 0.8)),
+                        url('https://images.unsplash.com/photo-1523240794102-9ebd0b167d0c?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.4rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        .carousel-controls {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 30px;
+            transform: translateY(-50%);
+        }
+
+        .carousel-control {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .carousel-control:hover {
+            background: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 40px 25px;
+            border-radius: 15px;
+            text-align: center;
+            height: 100%;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid #eee;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(44, 90, 160, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 25px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .section-header {
+            margin-bottom: 30px;
+        }
+
+        .section-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 60px;
+            height: 60px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 15px;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .section-header h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--dark-color);
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .about-image {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 30px;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        .about-feature {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .about-feature:hover {
+            background: #f8f9fa;
+        }
+
+        .about-feature-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-right: 20px;
+            margin-top: 5px;
+        }
+
+        .about-feature-content h4 {
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+
+        .about-feature-content p {
+            color: #666;
+            margin: 0;
+        }
+
+        /* Statistics Section */
+        .stats-section {
+            padding: 80px 0;
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Courses Section */
+        .courses-section {
+            padding: 100px 0;
+            background: #f8f9fa;
+        }
+
+        .courses-section .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 1px solid #eee;
+        }
+
+        .course-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(44, 90, 160, 0.15);
+        }
+
+        .course-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.1);
+        }
+
+        .course-content {
+            padding: 25px;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .subjects {
+            background: var(--secondary-color);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .course-icon {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        .course-content h4 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .course-content p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .btn-view-all {
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-view-all:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        /* Why Choose Us Section */
+        .why-choose-section {
+            padding: 100px 0;
+            background: white;
+        }
+
+        .choose-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 15px;
+            background: #f8f9fa;
+            transition: all 0.3s ease;
+        }
+
+        .choose-item:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: translateX(10px);
+        }
+
+        .choose-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-right: 20px;
+            min-width: 60px;
+        }
+
+        .choose-item:hover .choose-icon {
+            color: white;
+        }
+
+        /* Testimonials Section */
+        .testimonials-section {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            color: white;
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 20px;
+            text-align: center;
+            height: 100%;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--dark-color);
+            color: white;
+            padding: 60px 0 0;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .footer .logo-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-right: 15px;
+        }
+
+        .footer .logo-main {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: white;
+        }
+
+        .footer .logo-sub {
+            font-size: 0.8rem;
+            color: var(--light-color);
+            opacity: 0.8;
+        }
+
+        .footer-column h4 {
+            color: var(--secondary-color);
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+        }
+
+        .footer-description {
+            color: var(--light-color);
+            opacity: 0.9;
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .footer-contact .contact-item {
+            margin-bottom: 12px;
+            color: var(--light-color);
+        }
+
+        .footer-contact .contact-item i {
+            color: var(--secondary-color);
+            width: 20px;
+            margin-right: 10px;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 8px;
+        }
+
+        .footer-links a {
+            color: var(--light-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            transition: all 0.3s ease;
+            opacity: 0.9;
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            transform: translateX(5px);
+        }
+
+        .footer-links a i {
+            margin-right: 8px;
+            font-size: 0.7rem;
+        }
+
+        .footer-map {
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+
+        .footer-address {
+            display: flex;
+            align-items: flex-start;
+            color: var(--light-color);
+        }
+
+        .footer-address i {
+            color: var(--secondary-color);
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        .footer-bottom {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 25px 0;
+            margin-top: 40px;
+        }
+
+        .copyright {
+            margin: 0;
+            opacity: 0.8;
+        }
+
+        .footer-social {
+            text-align: right;
+        }
+
+        .footer-social .social-icon {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-color);
+            color: white;
+            text-align: center;
+            line-height: 40px;
+            border-radius: 50%;
+            margin-left: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .footer-social .social-icon:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Scroll to Top */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            z-index: 1000;
+        }
+
+        .scroll-to-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes countUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 991.98px) {
+            .hero-title {
+                font-size: 2.8rem;
+            }
+            
+            .section-header h2 {
+                font-size: 2rem;
+            }
+            
+            .section-header h3 {
+                font-size: 1.5rem;
+            }
+            
+            .section-title-wrapper {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .contact-info {
+                justify-content: center;
+                margin-top: 15px;
+            }
+            
+            .footer-social {
+                text-align: center;
+                margin-top: 20px;
+            }
+        }
+
+        @media (max-width: 767.98px) {
+            .top-bar {
+                text-align: center;
+            }
+            
+            .social-links,
+            .contact-info {
+                justify-content: center;
+                margin-bottom: 10px;
+            }
+            
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .features-section,
+            .about-section,
+            .courses-section,
+            .why-choose-section,
+            .testimonials-section {
+                padding: 60px 0;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .carousel-controls {
+                display: none;
+            }
+            
+            .about-feature {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .about-feature-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+            
+            .choose-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .choose-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+
+        @media (max-width: 575.98px) {
+            .container {
+                padding-left: 15px;
+                padding-right: 15px;
+            }
+            
+            .hero-section {
+                height: 70vh;
+                min-height: 500px;
+            }
+            
+            .feature-card,
+            .course-card {
+                margin-bottom: 30px;
+            }
+        }
+
+        /* Custom Utilities */
+        .text-primary-custom {
+            color: var(--primary-color) !important;
+        }
+
+        .text-secondary-custom {
+            color: var(--secondary-color) !important;
+        }
+
+        .bg-primary-custom {
+            background-color: var(--primary-color) !important;
+        }
+
+        .bg-secondary-custom {
+            background-color: var(--secondary-color) !important;
+        }
+
+        /* Loading Animation */
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-spinner {
+            width: 50px;
+            height: 50px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        :root {
+            --primary-green: #4ade80;
+            --dark-green: #22c55e;
+            --light-green: #dcfce7;
+            --accent-green: #16a34a;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --purple: #6b46c1;
+            --red: #dc2626;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 100%);
+            min-height: 100vh;
+        }
+
+        .contact-header {
+            background: linear-gradient(135deg, var(--accent-green) 0%, var(--dark-green) 100%);
+            color: white;
+            padding: 1rem 0;
+            position: relative;
+        }
+
+        .logo-circle {
+            width: 80px;
+            height: 80px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .logo-text {
+            text-align: center;
+            font-size: 8px;
+            font-weight: bold;
+            color: var(--accent-green);
+            line-height: 1.1;
+        }
+
+        .logo-line1 { font-size: 6px; }
+        .logo-line2 { font-size: 7px; }
+        .logo-line3 { font-size: 12px; font-weight: 900; }
+
+        .contact-info {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: white;
+        }
+
+        .contact-item i {
+            color: var(--light-green);
+            width: 16px;
+        }
+
+        .action-buttons .btn {
+            font-size: 0.85rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .navbar {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .navbar-nav .nav-link {
+            font-weight: 500;
+            margin: 0 0.5rem;
+            padding: 0.5rem 0.75rem !important;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-nav .nav-link:hover {
+            color: var(--accent-green) !important;
+        }
+
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-item:hover {
+            background-color: var(--light-green);
+            color: var(--accent-green);
+        }
+
+        .page-header {
+            background: linear-gradient(135deg, var(--accent-green) 0%, var(--dark-green) 100%);
+            color: white;
+            padding: 4rem 0 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>') repeat;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(0) translateY(0); }
+            100% { transform: translateX(-50px) translateY(-50px); }
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section-container {
+            padding: 4rem 0;
+            position: relative;
+        }
+
+        .intro-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .intro-title {
+            color: var(--purple);
+            font-size: 1.2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+        }
+
+        .main-title {
+            color: var(--text-dark);
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+        }
+
+        .intro-text {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .enroll-btn {
+            background: var(--red);
+            color: white;
+            border: none;
+            padding: 1rem 2.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+            margin-bottom: 3rem;
+        }
+
+        .enroll-btn:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(220, 38, 38, 0.4);
+            color: white;
+        }
+
+        .groups-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .group-card {
+            border-radius: 16px;
+            padding: 2.5rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .group-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+        }
+
+        .comp-group {
+            background: linear-gradient(135deg, var(--purple) 0%, #553c9a 100%);
+        }
+
+        .bio-group {
+            background: linear-gradient(135deg, var(--red) 0%, #b91c1c 100%);
+        }
+
+        .eligibility-card {
+            background: linear-gradient(135deg, var(--purple) 0%, #553c9a 100%);
+        }
+
+        .group-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .group-description {
+            text-align: center;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .subject-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .subject-list li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+
+        .subject-list li i {
+            color: #fbbf24;
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .eligibility-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .eligibility-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .eligibility-item i {
+            color: #fbbf24;
+            margin-right: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .duration-section {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 2px solid rgba(255,255,255,0.2);
+        }
+
+        .duration-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .duration-text {
+            text-align: center;
+            opacity: 0.8;
+            font-size: 1rem;
+        }
+
+        .section-divider {
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-green), var(--dark-green));
+            border: none;
+            margin: 5rem 0;
+            border-radius: 2px;
+        }
+
+        @media (max-width: 992px) {
+            .groups-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .main-title {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contact-header {
+                padding: 1.5rem 0;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 1rem;
+                margin-top: 1rem;
+            }
+            
+            .contact-info .col-md-3 {
+                width: 100%;
+                margin-bottom: 0.5rem;
+            }
+            
+            .action-buttons {
+                margin-top: 1rem;
+                text-align: center;
+            }
+            
+            .logo-circle {
+                margin: 0 auto;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .main-title {
+                font-size: 2rem;
+            }
+            
+            .group-card {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="container">
+                <div class="row align-items-center g-0">
+                    <div class="col-md-6">
+                        <div class="social-links">
+                            <span class="follow-text">Follow Us:</span>
+                            <a href="https://www.facebook.com/seeks.edu.pk/" target="_blank"   class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/seeks.edu.pk/" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="https://api.whatsapp.com/send?phone=923004016622&text=Hello" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="contact-info">
+                            <div class="contact-item">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span>6A Sohail Shaheed Road, Adil Town Bahawalpur Pakistan</span>
+                            </div>
+                            <div class="contact-divider"></div>
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>Info@Seek.edu.pk</span>
+                            </div>
+                            <div class="contact-divider"></div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>062 2300121</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg navbar-light">
+            <div class="container">
+                <a class="navbar-brand" href="#">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="logo-text">
+                            <div class="logo-main">SEEKS</div>
+                            <div class="logo-sub">School System</div>
+                        </div>
+                    </div>
+                </a>
+                
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link " href="index.html">Home</a>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link " href="/about.html">
+                                About Us
+                            </a>
+                           
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link active" href="/acadmics.html">
+                                Academics
+                            </a>
+                           
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link" href="/admissions.html">
+                                Admissions
+                            </a>
+                           
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/contact.html">
+                                Contact Us
+                            </a>
+                           
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="/courses.html">
+                                Courses
+                            </a>
+                           
+                        </li>
+                        <li class="nav-item">
+                            <a class="btn btn-apply" href="/admissions.html">
+                                Apply Now
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1><i class="fas fa-graduation-cap me-3"></i>Academic Programs</h1>
+            <p>Comprehensive education programs designed to build strong foundations and achieve academic excellence</p>
+        </div>
+    </div>
+
+    <!-- 9th Class Section -->
+    <div class="section-container">
+        <div class="container">
+            <div class="intro-section">
+                <div class="intro-title">Introduction</div>
+                <h2 class="main-title">9th Class</h2>
+                <p class="intro-text">
+                    Matric is a popular degree program attracting thousands of students annually. It is a preferred choice for those with a passion for banking and mathematics since their school days.
+                </p>
+                <a href="#" class="enroll-btn">
+                    Enroll Now
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="groups-container">
+                <div class="group-card comp-group">
+                    <div class="group-title">Comp Group</div>
+                    <div class="group-description">Students can choose any one of the following combinations</div>
+                    <ul class="subject-list">
+                        <li><i class="fas fa-check"></i> Urdu</li>
+                        <li><i class="fas fa-check"></i> English</li>
+                        <li><i class="fas fa-check"></i> Computer</li>
+                        <li><i class="fas fa-check"></i> Chemistry</li>
+                        <li><i class="fas fa-check"></i> Math</li>
+                        <li><i class="fas fa-check"></i> Islamic Studies</li>
+                        <li><i class="fas fa-check"></i> Tarjama tul Quran</li>
+                        <li><i class="fas fa-check"></i> Pak Study</li>
+                    </ul>
+                </div>
+
+                <div class="group-card bio-group">
+                    <div class="group-title">Bio Group</div>
+                    <div class="group-description">Students can choose any one of the following combinations</div>
+                    <ul class="subject-list">
+                        <li><i class="fas fa-check"></i> Urdu</li>
+                        <li><i class="fas fa-check"></i> English</li>
+                        <li><i class="fas fa-check"></i> Biology</li>
+                        <li><i class="fas fa-check"></i> Chemistry</li>
+                        <li><i class="fas fa-check"></i> Math</li>
+                        <li><i class="fas fa-check"></i> Islamic Studies</li>
+                        <li><i class="fas fa-check"></i> Tarjama tul Quran</li>
+                        <li><i class="fas fa-check"></i> Pak Study</li>
+                    </ul>
+                </div>
+
+                <div class="group-card eligibility-card">
+                    <div class="eligibility-content">
+                        <h3>Matric Eligibility</h3>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check"></i>
+                            8th Done
+                        </div>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check"></i>
+                            Minimum 70% Marks in 8th
+                        </div>
+                        
+                        <div class="duration-section">
+                            <div class="duration-title">Duration</div>
+                            <div class="duration-text">The duration of the programme is two years</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- 10th Class Section -->
+    <div class="section-container">
+        <div class="container">
+            <div class="intro-section">
+                <div class="intro-title">Introduction</div>
+                <h2 class="main-title">10th Class</h2>
+                <p class="intro-text">
+                    The final year of matriculation, building upon the foundation laid in 9th class. Students prepare for their board examinations while developing critical thinking and analytical skills essential for higher education.
+                </p>
+                <a href="#" class="enroll-btn">
+                    Enroll Now
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="groups-container">
+                <div class="group-card comp-group">
+                    <div class="group-title">Science Group</div>
+                    <div class="group-description">Advanced science subjects with practical applications</div>
+                    <ul class="subject-list">
+                        <li><i class="fas fa-check"></i> Urdu</li>
+                        <li><i class="fas fa-check"></i> English</li>
+                        <li><i class="fas fa-check"></i> Physics</li>
+                        <li><i class="fas fa-check"></i> Chemistry</li>
+                        <li><i class="fas fa-check"></i> Mathematics</li>
+                        <li><i class="fas fa-check"></i> Biology</li>
+                        <li><i class="fas fa-check"></i> Islamic Studies</li>
+                        <li><i class="fas fa-check"></i> Pakistan Studies</li>
+                    </ul>
+                </div>
+
+                <div class="group-card bio-group">
+                    <div class="group-title">Arts Group</div>
+                    <div class="group-description">Liberal arts subjects for comprehensive education</div>
+                    <ul class="subject-list">
+                        <li><i class="fas fa-check"></i> Urdu</li>
+                        <li><i class="fas fa-check"></i> English</li>
+                        <li><i class="fas fa-check"></i> Islamic History</li>
+                        <li><i class="fas fa-check"></i> Economics</li>
+                        <li><i class="fas fa-check"></i> Geography</li>
+                        <li><i class="fas fa-check"></i> Islamic Studies</li>
+                        <li><i class="fas fa-check"></i> Pakistan Studies</li>
+                        <li><i class="fas fa-check"></i> Mathematics</li>
+                    </ul>
+                </div>
+
+                <div class="group-card eligibility-card">
+                    <div class="eligibility-content">
+                        <h3>10th Class Eligibility</h3>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check"></i>
+                            9th Class Passed
+                        </div>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check"></i>
+                            Minimum 60% Marks in 9th
+                        </div>
+                        
+                        <div class="duration-section">
+                            <div class="duration-title">Duration</div>
+                            <div class="duration-text">One year intensive program with board exam preparation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- First Year Section -->
+    <div class="section-container">
+        <div class="container">
+            <div class="intro-section">
+                <div class="intro-title">Introduction</div>
+                <h2 class="main-title">First Year (11th)</h2>
+                <p class="intro-text">
+                    Intermediate Part I marks the beginning of specialized higher secondary education. Students choose their career path through focused subject combinations that align with their future academic and professional goals.
+                </p>
+                <a href="#" class="enroll-btn">
+                    Enroll Now
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="groups-container">
+                <div class="group-card comp-group">
+                    <div class="group-title">Pre-Engineering</div>
+                    <div class="group-description">Foundation for engineering and technology careers</div>
+                    <ul class="subject-list">
+                        <li><i class="fas fa-check"></i> English</li>
+                        <li><i class="fas fa-check"></i> Urdu</li>
+                        <li><i class="fas fa-check"></i> Islamic Education</li>
+                        <li><i class="fas fa-check"></i> Pakistan Studies</li>
+                        <li><i class="fas fa-check"></i> Mathematics</li>
+                        <li><i class="fas fa-check"></i> Physics</li>
+                        <li><i class="fas fa-check"></i> Chemistry</li>
+                        <li><i class="fas fa-check"></i> Computer Science</li>
+                    </ul>
+                </div>
+
+                <div class="group-card bio-group">
+                    <div class="group-title">Pre-Medical</div>
+                    <div class="group-description">Pathway to medical and health sciences</div>
+                    <ul class="subject-list">
+                        <li><i class="fas fa-check"></i> English</li>
+                        <li><i class="fas fa-check"></i> Urdu</li>
+                        <li><i class="fas fa-check"></i> Islamic Education</li>
+                        <li><i class="fas fa-check"></i> Pakistan Studies</li>
+                        <li><i class="fas fa-check"></i> Biology</li>
+                        <li><i class="fas fa-check"></i> Chemistry</li>
+                        <li><i class="fas fa-check"></i> Physics</li>
+                        <li><i class="fas fa-check"></i> Mathematics</li>
+                    </ul>
+                </div>
+
+                <div class="group-card eligibility-card">
+                    <div class="eligibility-content">
+                        <h3>First Year Eligibility</h3>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check"></i>
+                            Matriculation Passed
+                        </div>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check"></i>
+                            Minimum 60% Marks in Matric
+                        </div>
+                        
+                        <div class="duration-section">
+                            <div class="duration-title">Duration</div>
+                            <div class="duration-text">One year program preparing for second year</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <hr class="section-divider">
+
+    <!-- Second Year Section -->
+    <div class="section-container">
+        <div class="container">
+            <div class="intro-section">
+                <div class="intro-title">Introduction</div>
+                <h2 class="main-title">Second Year (12th)</h2>
+                <p class="intro-text">
+                    Intermediate Part II is the culmination of higher secondary education. Students complete their specialized subjects and prepare for university entrance examinations, building the foundation for their future careers.
+                </p>
+                <a href="#" class="enroll-btn">
+                    Enroll Now
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+            
+            <div class="groups-container">
+                <div class="group-card comp-group">
+                    <div class="group-title">ICS Group</div>
+                    <div class="group-description">Computer Science specialization for IT careers</div>
+                    <ul class="subject-list">
+                        <li><i class="fas fa-check"></i> English</li>
+                        <li><i class="fas fa-check"></i> Urdu</li>
+                        <li><i class="fas fa-check"></i> Islamic Education</li>
+                        <li><i class="fas fa-check"></i> Pakistan Studies</li>
+                        <li><i class="fas fa-check"></i> Mathematics</li>
+                        <li><i class="fas fa-check"></i> Physics</li>
+                        <li><i class="fas fa-check"></i> Computer Science</li>
+                        <li><i class="fas fa-check"></i> Statistics</li>
+                    </ul>
+                </div>
+
+                <div class="group-card bio-group">
+                    <div class="group-title">Commerce</div>
+                    <div class="group-description">Business and commerce foundation studies</div>
+                    <ul class="subject-list">
+                        <li><i class="fas fa-check"></i> English</li>
+                        <li><i class="fas fa-check"></i> Urdu</li>
+                        <li><i class="fas fa-check"></i> Islamic Education</li>
+                        <li><i class="fas fa-check"></i> Pakistan Studies</li>
+                        <li><i class="fas fa-check"></i> Principles of Accounting</li>
+                        <li><i class="fas fa-check"></i> Principles of Economics</li>
+                        <li><i class="fas fa-check"></i> Business Mathematics</li>
+                        <li><i class="fas fa-check"></i> Principles of Commerce</li>
+                    </ul>
+                </div>
+
+                <div class="group-card eligibility-card">
+                    <div class="eligibility-content">
+                        <h3>Second Year Eligibility</h3>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check"></i>
+                            First Year Passed
+                        </div>
+                        <div class="eligibility-item">
+                            <i class="fas fa-check"></i>
+                            Minimum 50% Marks in First Year
+                        </div>
+                        
+                        <div class="duration-section">
+                            <div class="duration-title">Duration</div>
+                            <div class="duration-text">One year program with board examination preparation</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-column">
+                        <div class="footer-logo">
+                            <div class="logo-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="logo-text">
+                                <div class="logo-main">SEEKS</div>
+                                <div class="logo-sub">School System</div>
+                            </div>
+                        </div>
+                        <p class="footer-description">
+                            SEEKS School System is a reputable institution that offers a variety of academic programs to students seeking higher education. We are committed to excellence and innovation in education.
+                        </p>
+                        <div class="footer-contact">
+                            <div class="contact-item">
+                                <i class="fas fa-envelope"></i>
+                                <span>Info@Seek.edu.pk</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>+92 300 4016622</span>
+                            </div>
+                            <div class="contact-item">
+                                <i class="fas fa-phone"></i>
+                                <span>062-2300121</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-column">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="/index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                            <li><a href="/about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                            <li><a href="/acadmics.html"><i class="fas fa-chevron-right"></i> Academics</a></li>
+                            <li><a href="/admissions.html"><i class="fas fa-chevron-right"></i> Admissions</a></li>     
+                            <li><a href="/contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                            <li><a href="/courses.html"><i class="fas fa-chevron-right"></i> Courses</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-column">
+                        <h4>Our Campus</h4>
+                        <ul class="footer-links">
+                            <li><a href="/about.html"><i class="fas fa-chevron-right"></i> About</a></li>
+                            <li><a href="/acadmics.html"><i class="fas fa-chevron-right"></i> Academics</a></li>
+                            <li><a href="/admissions.html"><i class="fas fa-chevron-right"></i> Admissions</a></li>
+                            <li><a href="/contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                            <li><a href="/courses.html"><i class="fas fa-chevron-right"></i> Courses</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6">
+                    <div class="footer-column">
+                        <h4>Our Location</h4>
+                        <div class="footer-map">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3416.1234567890123!2d71.6833!3d29.3956!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjnCsDIzJzQ0LjIiTiA3McKwNDEnMDAuMCJF!5e0!3m2!1sen!2spk!4v1234567890123"
+                                width="100%" 
+                                height="180" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                        <div class="footer-address">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>SEEKS School System Bahawalpur, Pakistan</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <p class="copyright">© Copyright 2025 . All Rights Reserved.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="footer-social">
+                            <a href="https://www.facebook.com/seeks.edu.pk/" target="_blank" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                            <a href="https://www.instagram.com/seeks.edu.pk/" target="_blank" class="social-icon"><i class="fab fa-instagram"></i></a>
+                            <a href="https://api.whatsapp.com/send?phone=923004016622&text=Hello" target="_blank" class="social-icon"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Add interactive hover effects
+        document.querySelectorAll('.group-card').forEach((card) => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Smooth scrolling animations on page load
+        window.addEventListener('load', function() {
+            const cards = document.querySelectorAll('.group-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 200 * (index + 1));
+            });
+        });
+
+        // Add click effect to enroll buttons
+        document.querySelectorAll('.enroll-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                // Create ripple effect
+                let ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255,255,255,0.6)';
+                ripple.style.transform = 'scale(0)';
+                ripple.style.animation = 'ripple 0.6s linear';
+                ripple.style.left = e.clientX - this.offsetLeft - 12 + 'px';
+                ripple.style.top = e.clientY - this.offsetTop - 12 + 'px';
+                ripple.style.width = '24px';
+                ripple.style.height = '24px';
+                
+                this.style.position = 'relative';
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+    </script>
+
+    <style>
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+    </style>
+</body>
+</html>
